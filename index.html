@@ -1,0 +1,89 @@
+<!-- ==========================================================================
+     @Tittle: VIATGE SOSTENIBLE: GUIA IMMERSIVA 360º BARCELONA-SANTS – GIRONA
+     @Fitxer: index.html
+     Assignatura: 06.540 – Realitat virtual, Grau Multimèdia, UOC
+     @Autor: Oscar Redondo Alcántara
+     @Descripció: Web divulgativa en HTML5 semàntic que integra continguts plans
+                  amb el prototip de Realitat Mixta en A-Frame encastat mitjançant <iframe>.
+     ========================================================================== -->
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Viatge Sostenible: Barcelona-Sants – Girona (360º)</title>
+  <link rel="stylesheet" href="recursos/estils.css">
+</head>
+<body>
+
+  <header>
+    <div class="header-contenidor">
+      <div class="header-titol">
+        <h1>Viatge Sostenible: Barcelona-Sants – Girona</h1>
+        <p>Guia divulgativa i recorregut 360º en Realitat Mixta (A-Frame)</p>
+      </div>
+      <nav>
+        <a href="#prototip">Prototip 360º</a>
+        <a href="#dades">Impacte CO₂</a>
+        <a href="#enllacos">Abonaments i Enllaços</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!--  Prototip A-Frame encastat amb iframe -->
+    <section id="prototip">
+      <h2>1. Recorregut immersiu 360º (A-Frame)</h2>
+      <p>
+        Explora les quatre escenes del viatge: el <strong>vestíbul de Barcelona-Sants</strong>, la <strong>sala d'embarcament (després del control A/B)</strong>, l'<strong>interior del vagó Avant</strong> i l'arribada a l'<strong>estació de Girona</strong>. Arrossega amb el ratolí per mirar al voltant i apunta amb el cercle central (o fes clic) sobre els punts informatius i portals per navegar.
+      </p>
+
+      <iframe
+        class="iframe-vr"
+        src="recursos/escena1_sants.html"
+        title="Prototip 360 graus Barcelona-Sants a Girona"
+        allow="xr-spatial-tracking; gyroscope; accelerometer; fullscreen"
+        allowfullscreen>
+      </iframe>
+      <p style="font-size:0.9rem;color:#53565a;margin-top:0.6rem;">Controls: arrossega per girar 360º, fes servir <strong>WASD o fletxes</strong> per fer un mini zoom, prem les icones <strong>(i)</strong> per obrir informació i entra als portals circulars per canviar d'escena.</p>
+
+      <a class="boto" href="recursos/escena1_sants.html" target="_blank" rel="noopener">Obrir a pantalla completa / Mode VR</a>
+    </section>
+
+    <!-- Dades d'emissions i infografia -->
+    <section id="dades">
+      <h2>2. Per què viatjar en tren?</h2>
+      <ul>
+        <li><strong>Rapidesa:</strong> 39 minuts de centre a centre (88 km) enfront dels ~75 minuts en cotxe.</li>
+        <li><strong>Sostenibilitat:</strong> només 0,33 kg de CO₂ per viatger i anada (-98,4% respecte al cotxe de gasolina).</li>
+        <li><strong>Comoditat:</strong> accés ràpid amb QR, endolls a cada seient i connexió directa amb bus i bici a Girona.</li>
+      </ul>
+
+      <img
+        class="imatge-web"
+        src="recursos/infografia_co2.png"
+        alt="Comparativa d'emissions de CO2 i temps entre tren Avant i cotxe">
+    </section>
+
+    <!--  Enllaços externs -->
+    <section id="enllacos">
+      <h2>3. Abonaments Avant i recursos externs</h2>
+      <p>
+        Els usuaris recurrents disposen dels abonaments <strong>Abono 10-30</strong> i <strong>Pase Vía</strong> amb bonificacions vigents el 2026. Pots consultar més informació oficial aquí:
+      </p>
+      <ul>
+        <li><a href="https://www.renfe.com/es/es/viajar/prepara-tu-viaje/trenes-avant-y-regional/abonos-avant-y-regional" target="_blank" rel="noopener">Renfe – Abonaments i horaris Avant</a></li>
+        <li><a href="https://grupo.renfe.com/es/ca/sostenibilidad/descarbonitzacio" target="_blank" rel="noopener">Grupo Renfe – Dades de descarbonització i CO₂</a></li>
+        <li><a href="https://www.adif.es/w/71801-barcelona-sants" target="_blank" rel="noopener">Adif – Informació de l'estació Barcelona-Sants</a></li>
+        </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Pràctica Final 06.540 – Realitat Virtual (UOC) | Autor: Oscar Redondo Alcántara</p>
+  </footer>
+
+</body>
+</html>

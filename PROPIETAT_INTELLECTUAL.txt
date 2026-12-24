@@ -1,0 +1,72 @@
+PROPIETAT INTEL·LECTUAL, FONTS I DECLARACIÓ D'ÚS D'INTEL·LIGÈNCIA ARTIFICIAL
+===============================================================================
+Projecte:    Viatge Sostenible – Guia immersiva 360º Barcelona-Sants – Girona
+Autor:       Oscar Redondo Alcántara
+Data:        24-12-2026
+===============================================================================
+
+
+1. INVENTARI DE RECURSOS DIGITALS I ESTATUS LEGAL
+-------------------------------------------------------------------------------
+
+A) FOTOGRAFIES PANORÀMIQUES 360º PRÒPIES
+- Fitxers:
+  * recursos/sants_360.jpg
+  * recursos/sants_recepcio_360.jpg
+  * recursos/girona_360.jpg
+- Autoria: Oscar Redondo Alcántara fotografies originals capturades per mi.
+- Eina de captura: Aplicació mòbil "360 Photo Cam" https://360app.dospace.tech/termsofservice).
+- Estatus legal:
+  * Drets de les fotografies: Obra fotogràfica original titularitat de l'estudiant
+    S'ofereixen lliures de drets de tercers per a ús acadèmic sota llicència
+    Creative Commons Reconeixement 4.0 Internacional (CC BY 4.0).
+  * Eina de programari utilitzada: "360 Photo Cam" és programari propietari amb
+    copyright (© DoSpace, Inc.), emprat únicament com a càmera/eina de captura
+    sense redistribuir-ne el programari ni el codi font.
+  * Ús d'espais públics: Captures realitzades amb finalitat estrictament docent,
+    divulgativa i no comercial dins el marc d'una pràctica universitària.
+
+B) RECURSOS GRÀFICS GENERATS AMB SUPORT D'IA GENERATIVA
+- Fitxers:
+  * recursos/vago_360.jpg (Panoràmica equirectangular 360º de l'interior del vagó)
+  * recursos/infografia_co2.png (Infografia comparativa d'emissions CO2 i temps)
+- Autoria / Origen: Generats mitjançant Google Gemini sota direcció, supervisió
+  i validació de dades d'Oscar Redondo Alcántara. Les dades estadístiques de la
+  infografia provenen de fonts públiques citades a l'apartat 3
+- Estatus legal: Contingut sintètic generat a mida sense drets d'autor de
+  terceres persones, apte per a ús docent i publicació acadèmica (subjecte als
+  Termes d'ús de Google AI / Gemini: https://policies.google.com/terms).
+
+
+2. DECLARACIÓ SOBRE L'ÚS D'INTEL·LIGÈNCIA ARTIFICIAL
+-------------------------------------------------------------------------------
+Per a l'elaboració d'aquesta pràctica s'ha fet ús de l'eina d'intel·ligència
+artificial generativa Google Gemini com a recurs de suport en els àmbits
+següents:
+
+1. Generació d'imatges i infografia:
+   - Creació de la panoràmica 360º sintètica de l'interior del vagó
+     (recursos/vago_360.jpg).
+   - Creació de la gràfica comparativa d'emissions de CO2 i temps de viatge
+     (recursos/infografia_co2.png) a partir de dades contrastades.
+   - Nota sobre restauració d'imatges: Es va intentar fer servir la IA per
+     corregir els talls i costures de càmera de les tres fotografies 360º
+     reals de les estacions; tanmateix, el procés reduïa notablement la
+     resolució i nitidesa finals, per la qual cosa es va descartar aquest
+     retoc i es van mantenir les fotografies originals capturades per l'autor.
+
+2. Redacció de continguts:
+   - Suport en la redacció, síntesi i correcció estilística dels textos
+     informatius integrats tant a la web plana com als panells 3D de les
+     escenes i redacció de readme.
+
+3. Suport a la programació i depuració:
+   - Ajuda en la detecció i resolució d'errors tècnics(com el posicionament
+     3D en projecció equirectangular o la gestió dels portals <a-link>.
+   - Generació de parts específiques de codi, concretament l'estructura base
+     d'index.html i el temporitzador automàtic de 10 segons amb
+     barra de progrés de l'Escena 3.
+
+Tots els recursos, dades, textos i fragments de codi han estat revisats,
+provats, adaptats i validats personalment per l'autor del treball per garantir
+el seu funcionament correcte i l'adequació als objectius de l'assignatura.
