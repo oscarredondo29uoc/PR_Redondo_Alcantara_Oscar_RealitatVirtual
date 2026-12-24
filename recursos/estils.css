@@ -1,0 +1,174 @@
+/*  ==========================================================================
+     FULL D'ESTILS
+     @Fitxer: estils.css
+     Assignatura: 06.540 – Realitat virtual, Grau Multimèdia, UOC
+     @Autor: Oscar Redondo Alcántara
+
+     ==========================================================================  */
+
+:root {
+  --renfe-morat: #830065;      /* Pantone 2425 C */
+  --renfe-morat-fosc: #5a0046; /* Variant fosca per a hover */
+  --renfe-gris: #53565a;       /* Pantone Cool Gray 11 */
+  --fons: #f6f4f7;
+  --blanc: #ffffff;
+  --vora: #dcd6df;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--fons);
+  color: var(--renfe-gris);
+  line-height: 1.6;
+}
+
+/* Capçalera Renfe amb botons alineats a la dreta */
+header {
+  background-color: var(--renfe-morat);
+  color: var(--blanc);
+  padding: 1rem 1.5rem;
+}
+
+.header-contenidor {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.header-titol h1 {
+  font-size: 1.35rem;
+  margin-bottom: 0.15rem;
+}
+
+.header-titol p {
+  font-size: 0.88rem;
+  opacity: 0.9;
+  margin-bottom: 0;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+nav a {
+  color: var(--blanc);
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.9rem;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 6px;
+}
+
+nav a:hover {
+  background-color: var(--renfe-morat-fosc);
+}
+
+/* Contingut principal */
+main {
+  max-width: 960px;
+  margin: 1.8rem auto;
+  padding: 0 1rem;
+}
+
+section {
+  background-color: var(--blanc);
+  border: 1px solid var(--vora);
+  border-top: 4px solid var(--renfe-morat);
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+h2 {
+  color: var(--renfe-gris);
+  font-size: 1.35rem;
+  margin-bottom: 0.8rem;
+  border-bottom: 1px solid var(--vora);
+  padding-bottom: 0.4rem;
+}
+
+p {
+  margin-bottom: 0.8rem;
+}
+
+ul {
+  margin: 0.5rem 0 1rem 1.4rem;
+}
+
+li {
+  margin-bottom: 0.4rem;
+}
+
+a {
+  color: var(--renfe-morat);
+  font-weight: bold;
+}
+
+/* Prototip A-Frame */
+.iframe-vr {
+  width: 100%;
+  height: 480px;
+  border: 2px solid var(--renfe-morat);
+  border-radius: 6px;
+  display: block;
+  margin: 1rem 0;
+  background-color: #111;
+}
+
+.boto {
+  display: inline-block;
+  background-color: var(--renfe-morat);
+  color: var(--blanc);
+  text-decoration: none;
+  padding: 0.65rem 1.1rem;
+  border-radius: 6px;
+  font-size: 0.92rem;
+  margin-top: 0.3rem;
+}
+
+.boto:hover {
+  background-color: var(--renfe-morat-fosc);
+}
+
+/* Imatges */
+.imatge-web {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--vora);
+  border-radius: 6px;
+  margin: 0.8rem 0;
+  display: block;
+}
+
+/* Peu de pàgina */
+footer {
+  background-color: var(--renfe-gris);
+  color: var(--blanc);
+  text-align: center;
+  padding: 1.2rem 1rem;
+  font-size: 0.88rem;
+  margin-top: 2rem;
+}
+
+footer p {
+  margin-bottom: 0;
+}
+
+@media (max-width: 640px) {
+  .iframe-vr {
+    height: 360px;
+  }
+}

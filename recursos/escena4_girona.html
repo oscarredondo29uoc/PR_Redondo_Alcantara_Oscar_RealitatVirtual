@@ -1,0 +1,179 @@
+<!-- ==========================================================================
+     @Tittle: ESTACIÓ DE GIRONA
+     @Fitxer: recursos/escena4_girona.html
+     @Autor: Oscar Redondo Alcántara
+     Funcionalitat: Fotografia 360º pròpia de l'estació de Girona amb 3 punts
+                    calibrats sobre l'espai real:
+                      1. Escales -> Sortir a Girona i connexió intermodal
+                      2. Vies 11 i 13 -> Continuació cap a Figueres-Vilafant
+                      3. Vies 12 i 14 -> Portal de retorn a Barcelona-Sants
+     ========================================================================== -->
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Escena 4: Estacio de Girona | Viatge Sostenible 360</title>
+
+  <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+  <script src="interaccio.js"></script>
+</head>
+<body>
+  <a-scene vr-mode-ui="enabled: true" renderer="antialias: true; colorManagement: true">
+    <a-assets>
+      <!-- Inicializem el fons i la imatge del link -->
+      <img id="girona360" src="girona_360.jpg" alt="Fotografia panoramica 360 graus real de l'estacio de Girona">
+      <img id="thumbSants" src="sants_360.jpg" alt="Previsualitzacio 360 del vestibul de Barcelona-Sants">
+    </a-assets>
+
+    -->
+    <a-sky src="#girona360" rotation="0 176.4 0"></a-sky>
+
+    <a-light type="ambient" color="#ffffff" intensity="0.9"></a-light>
+
+    <!-- Inicialicem la Camera amb rotacio 360 i moviment WASD  -->
+    <a-entity id="rig" position="0 0 0">
+      <a-camera
+        position="0 1.6 0"
+        look-controls="enabled: true"
+        wasd-controls="enabled: true; acceleration: 20"
+        limit-moviment="radi: 2.2">
+        <a-cursor
+          fuse="true"
+          fuse-timeout="1400"
+          raycaster="objects: .clickable"
+          geometry="primitive: ring; radiusInner: 0.015; radiusOuter: 0.025"
+          material="color: #e9b3dc; shader: flat; opacity: 0.92"
+          animation__fusing="property: scale; startEvents: fusing; easing: easeInCubic; dur: 1400; from: 1 1 1; to: 0.35 0.35 0.35"
+          animation__mouseleave="property: scale; startEvents: mouseleave; easing: easeInCubic; dur: 200; to: 1 1 1"
+          animation__click="property: scale; startEvents: click; easing: easeInCubic; dur: 150; from: 0.35 0.35 0.35; to: 1 1 1">
+        </a-cursor>
+      </a-camera>
+    </a-entity>
+
+    <!-- Retol principal de l'escena sobre les escales -->
+    <a-entity position="0 3.7 -4.3" rotation="0 0 0">
+      <a-plane width="4.6" height="0.82" color="#830065" opacity="0.92" material="shader: flat; side: double"></a-plane>
+      <a-text
+        value="ESCENA 4: ESTACIO DE GIRONA (INTERMODALITAT)
+Fes clic a les icones (i) o gira't cap a les vies 11-14"
+        font="dejavu"
+        align="center"
+        color="#ffffff"
+        width="4.3"
+        position="0 0 0.02">
+      </a-text>
+    </a-entity>
+
+    <!-- ESCALES: SORTIR A GIRONA -->
+    <a-entity position="0 1.06 -4.27" rotation="0 0 0">
+      <!-- Icona circular plana i (sense cubs giratoris) -->
+      <a-circle
+        class="clickable"
+        hotspot-info="target: #info-sortir-girona"
+        radius="0.22"
+        color="#830065"
+        material="shader: flat; side: double">
+        <a-ring radius-inner="0.22" radius-outer="0.255" color="#ffffff" material="shader: flat; side: double" position="0 0 0.005"></a-ring>
+        <a-text value="i" font="dejavu" align="center" color="#ffffff" width="3.4" position="0 0.01 0.015"></a-text>
+      </a-circle>
+
+      <!-- Etiqueta clicable sota la icona -->
+      <a-plane
+        class="clickable"
+        hotspot-info="target: #info-sortir-girona"
+        width="2.05"
+        height="0.34"
+        color="#2b2d30"
+        opacity="0.90"
+        material="shader: flat; side: double"
+        position="0 -0.44 0">
+        <a-text value="Sortir a Girona" font="dejavu" align="center" color="#ffffff" width="1.93" position="0 0 0.015"></a-text>
+      </a-plane>
+
+      <!-- Panell desplegable d'informacio -->
+      <a-entity id="info-sortir-girona" position="0 1.28 0" visible="false">
+        <a-plane width="3.75" height="1.55" color="#2b2d30" opacity="0.94" material="shader: flat; side: double"></a-plane>
+        <a-text
+          value="SORTIR A GIRONA
+Les escales mecaniques i ascensors et porten directament
+a la Placa d'Espanya, a 10 minuts a peu del Barri Vell.
+Connexio directa amb l'Estacio d'Autobusos, linies urbanes
+TMG, tren regional i estacio de bicicletes Girocleta."
+          font="dejavu"
+          align="center"
+          color="#ffffff"
+          width="3.5"
+          position="0 0 0.02">
+        </a-text>
+      </a-entity>
+    </a-entity>
+
+    <!-- VIES 11 i 13: ANAR A FIGUERES -->
+    <a-entity position="3.61 1.05 2.45" rotation="0 -124.2 0">
+      <!-- Icona circular plana i (sense cubs giratoris) -->
+      <a-circle
+        class="clickable"
+        hotspot-info="target: #info-figueres"
+        radius="0.22"
+        color="#53565a"
+        material="shader: flat; side: double">
+        <a-ring radius-inner="0.22" radius-outer="0.255" color="#ffffff" material="shader: flat; side: double" position="0 0 0.005"></a-ring>
+        <a-text value="i" font="dejavu" align="center" color="#ffffff" width="3.4" position="0 0.01 0.015"></a-text>
+      </a-circle>
+
+      <!-- Etiqueta clicable sota la icona -->
+      <a-plane
+        class="clickable"
+        hotspot-info="target: #info-figueres"
+        width="2.55"
+        height="0.34"
+        color="#2b2d30"
+        opacity="0.90"
+        material="shader: flat; side: double"
+        position="0 -0.44 0">
+        <a-text value="Vies 11 i 13: Anar a Figueres" font="dejavu" align="center" color="#ffffff" width="2.4" position="0 0 0.015"></a-text>
+      </a-plane>
+
+      <!-- Panell desplegable d'informacio -->
+      <a-entity id="info-figueres" position="0 1.02 0" visible="false">
+        <a-plane width="3.1" height="1.0" color="#5a0046" opacity="0.94" material="shader: flat; side: double"></a-plane>
+        <a-text
+          value="VIES 11 i 13: ANAR A FIGUERES
+Continua en alta velocitat (Avant / AVE)
+cap a Figueres-Vilafant en nomes 14 minuts
+i enllac internacional amb Franca (TGV)."
+          font="dejavu"
+          align="center"
+          color="#ffffff"
+          width="2.85"
+          position="0 0 0.02">
+        </a-text>
+      </a-entity>
+    </a-entity>
+
+    <!-- VIES 12 i 14: TORNAR A BARCELONA -->
+    <a-link
+            class="clickable"
+            navega="url: escena1_sants.html"
+            href="escena1_sants.html"
+            title=" "
+            image="#thumbSants"
+            position="-1.99 1.25 3.9"
+            rotation="0 153.0 0"
+            scale="0.52 0.52 0.52"
+            border-color="#830065"
+            background-color="#2b2d30">
+    </a-link>
+    <a-entity position="-1.99 2.15 3.9" rotation="0 153.0 0">
+      <a-plane class="clickable" navega="url: escena1_sants.html" width="2.85" height="0.54" color="#830065" opacity="0.93" material="shader: flat; side: double"></a-plane>
+      <a-text value="VIES 12 i 14
+Tornar a Barcelona-Sants" font="dejavu" align="center" color="#ffffff" width="2.7" position="0 0 0.04"></a-text>
+    </a-entity>
+    <a-entity position="-1.99 0.51 3.9" rotation="0 153.0 0">
+      <a-plane width="2.3" height="0.28" color="#2b2d30" opacity="0.88" material="shader: flat; side: double"></a-plane>
+      <a-text value="Clic o mira el portal per entrar" font="dejavu" align="center" color="#f3d1ec" width="2.2" position="0 0 0.04"></a-text>
+    </a-entity>
+  </a-scene>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!-- ==========================================================================
+     @Tittle: ESCENA 1: INTERIOR DEL VAGÓ AVANT
+     @Fitxer: recursos/escena3_vago.html
+     @Autor: Oscar Redondo Alcántara
+     Funcionalitat: Escena de transició sense portals que simula l'espera del
+                    viatge amb una barra de progrés de 10 segons i redirigeix
+                    automàticament a l'Escena 4 (Estació de Girona).
+     ========================================================================== -->
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Escena 3: Interior del vago Avant | Viatge Sostenible 360</title>
+
+  <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+  <script src="interaccio.js"></script>
+</head>
+<body>
+<a-scene vr-mode-ui="enabled: true" renderer="antialias: true; colorManagement: true">
+  <a-assets>
+    <!-- Inicializem el fons -->
+    <img id="vago360" src="vago_360.jpg" alt="Panoramica 360 graus interior del vago Avant">
+  </a-assets>
+
+  <a-sky src="#vago360" rotation="0 -90 0"></a-sky>
+
+  <a-light type="ambient" color="#ffffff" intensity="0.9"></a-light>
+
+  <!-- Inicialicem la camera amb rotacio 360 i moviment  -->
+  <a-entity id="rig" position="0 0 0">
+    <a-camera
+            position="0 1.6 0"
+            look-controls="enabled: true"
+            wasd-controls="enabled: true; acceleration: 20"
+            limit-moviment="radi: 2.2">
+      <a-cursor
+              fuse="true"
+              fuse-timeout="1400"
+              raycaster="objects: .clickable"
+              geometry="primitive: ring; radiusInner: 0.015; radiusOuter: 0.025"
+              material="color: #e9b3dc; shader: flat; opacity: 0.92"
+              animation__fusing="property: scale; startEvents: fusing; easing: easeInCubic; dur: 1400; from: 1 1 1; to: 0.35 0.35 0.35"
+              animation__mouseleave="property: scale; startEvents: mouseleave; easing: easeInCubic; dur: 200; to: 1 1 1"
+              animation__click="property: scale; startEvents: click; easing: easeInCubic; dur: 150; from: 0.35 0.35 0.35; to: 1 1 1">
+      </a-cursor>
+    </a-camera>
+  </a-entity>
+
+  <!-- Retol principal de l'escena -->
+  <a-entity position="0 3.05 -4.2">
+    <a-plane width="4.6" height="0.82" color="#830065" opacity="0.92" material="shader: flat; side: double"></a-plane>
+    <a-text
+            value="ESCENA 3: INTERIOR DEL VAGO AVANT (EN RUTA)
+39 minuts de confort, teletreball i quasi zero emissions"
+            font="dejavu"
+            align="center"
+            color="#ffffff"
+            width="4.3"
+            position="0 0 0.04">
+    </a-text>
+  </a-entity>
+
+  <!-- Pantalla del trajecte: compte enrere automatic de 10 segons cap a Girona -->
+  <a-entity position="0 1.85 -4.2">
+    <a-plane width="4.1" height="0.98" color="#2b2d30" opacity="0.93" material="shader: flat; side: double"></a-plane>
+    <a-text
+            value="TRAJECTE BARCELONA-SANTS  ->  GIRONA"
+            font="dejavu"
+            align="center"
+            color="#f3d1ec"
+            width="3.6"
+            position="0 0.25 0.04">
+    </a-text>
+    <a-text
+            id="comptador-trajecte"
+            value="Arribada a Girona en 10 segons..."
+            font="dejavu"
+            align="center"
+            color="#ffffff"
+            width="3.7"
+            position="0 0.0 0.04">
+    </a-text>
+
+    <!-- Barra de progres animada de 10 segons -->
+    <a-plane width="3.5" height="0.11" color="#53565a" position="0 -0.28 0.03" material="shader: flat; side: double"></a-plane>
+    <a-entity
+            id="barra-progres-grup"
+            position="-1.75 -0.28 0.05"
+            scale="0.001 1 1"
+            animation="property: scale; from: 0.001 1 1; to: 1 1 1; dur: 10000; easing: linear; startEvents: inicia-viatge">
+      <a-plane width="3.5" height="0.11" position="1.75 0 0" color="#830065" material="shader: flat; side: double"></a-plane>
+    </a-entity>
+  </a-entity>
+
+  <!-- Icona plana 'i': Ergonomia i endolls -->
+  <a-entity position="-3.2 1.45 -1.4" rotation="0 65 0">
+    <a-circle
+            class="clickable"
+            hotspot-info="target: #info-confort"
+            radius="0.22"
+            color="#830065"
+            material="shader: flat; side: double">
+      <a-ring radius-inner="0.22" radius-outer="0.255" color="#ffffff" material="shader: flat; side: double" position="0 0 0.01"></a-ring>
+      <a-text value="i" font="dejavu" align="center" color="#ffffff" width="3.4" position="0 0.01 0.03"></a-text>
+    </a-circle>
+
+    <a-plane
+            class="clickable"
+            hotspot-info="target: #info-confort"
+            width="2.0"
+            height="0.36"
+            color="#2b2d30"
+            opacity="0.92"
+            material="shader: flat; side: double"
+            position="0 -0.44 0">
+      <a-text value="Confort i Endolls" font="dejavu" align="center" color="#ffffff" width="2.2" position="0 0 0.04"></a-text>
+    </a-plane>
+
+    <a-entity id="info-confort" position="0 1.08 0" visible="false">
+      <a-plane width="2.95" height="1.12" color="#5a0046" opacity="0.94" material="shader: flat; side: double"></a-plane>
+      <a-text
+              value="ESPAI DE TELETREBALL
+Seients reclinables amb taula abatible
+i endoll individual a cada placa.
+Aprofita el trajecte sense conduir!"
+              font="dejavu"
+              align="center"
+              color="#ffffff"
+              width="2.7"
+              position="0 0 0.04">
+      </a-text>
+    </a-entity>
+  </a-entity>
+
+  <!-- Icona plana 'i': Estalvi de CO2 -->
+  <a-entity position="3.2 1.45 -1.4" rotation="0 -65 0">
+    <a-circle
+            class="clickable"
+            hotspot-info="target: #info-co2"
+            radius="0.22"
+            color="#53565a"
+            material="shader: flat; side: double">
+      <a-ring radius-inner="0.22" radius-outer="0.255" color="#ffffff" material="shader: flat; side: double" position="0 0 0.01"></a-ring>
+      <a-text value="i" font="dejavu" align="center" color="#ffffff" width="3.4" position="0 0.01 0.03"></a-text>
+    </a-circle>
+
+    <a-plane
+            class="clickable"
+            hotspot-info="target: #info-co2"
+            width="2.2"
+            height="0.36"
+            color="#2b2d30"
+            opacity="0.92"
+            material="shader: flat; side: double"
+            position="0 -0.44 0">
+      <a-text value="Estalvi CO2 (-98,4%)" font="dejavu" align="center" color="#ffffff" width="2.2" position="0 0 0.04"></a-text>
+    </a-plane>
+
+    <a-entity id="info-co2" position="0 1.08 0" visible="false">
+      <a-plane width="3.0" height="1.15" color="#2b2d30" opacity="0.94" material="shader: flat; side: double"></a-plane>
+      <a-text
+              value="IMPACTE AMBIENTAL MINIM
+Renfe: 0,33 kg CO2 en 88 km.
+Cotxe gasolina (1 pers.): 21,17 kg CO2.
+Reduccio del 98,4% d'emissions!"
+              font="dejavu"
+              align="center"
+              color="#ffffff"
+              width="2.75"
+              position="0 0 0.04">
+      </a-text>
+    </a-entity>
+  </a-entity>
+
+
+</a-scene>
+
+<!-- Temporitzador automatic del trajecte  -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const escena = document.querySelector('a-scene');
+    const comptador = document.querySelector('#comptador-trajecte');
+    const barra = document.querySelector('#barra-progres-grup');
+    let iniciat = false;
+
+    function iniciarTrajecte() {
+      if (iniciat) return;
+      iniciat = true;
+      let segons = 10;
+
+      if (barra) {
+        barra.emit('inicia-viatge');
+      }
+
+      const interval = setInterval(function () {
+        segons--;
+        if (segons > 0) {
+          const paraula = segons === 1 ? ' segon...' : ' segons...';
+          if (comptador) {
+            comptador.setAttribute('value', 'Arribada a Girona en ' + segons + paraula);
+          }
+        } else {
+          clearInterval(interval);
+          if (comptador) {
+            comptador.setAttribute('value', "Arribant a l'estacio de Girona!");
+          }
+          window.location.href = 'escena4_girona.html';
+        }
+      }, 1000);
+    }
+
+    if (escena.hasLoaded) {
+      iniciarTrajecte();
+    } else {
+      escena.addEventListener('loaded', iniciarTrajecte);
+    }
+  });
+</script>
+</body>
+</html>

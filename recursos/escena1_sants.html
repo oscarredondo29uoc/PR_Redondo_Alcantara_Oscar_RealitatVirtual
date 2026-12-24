@@ -1,0 +1,250 @@
+<!-- ==========================================================================
+     @Tittle: ESCENA 1: VESTÍBUL PRINCIPAL DE BARCELONA-SANTS
+     @Fitxer: recursos/escena1_sants.html
+     @Autor: Oscar Redondo Alcántara
+     Funcionalitat: Entorn panoràmic 360º real amb 4 punts informatius (i)
+                    i un portal <a-link> al Control d'accés A/B cap a l'Escena 2.
+     ========================================================================== -->
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Escena 1: Vestibul Barcelona-Sants | Viatge Sostenible 360</title>
+
+  <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+  <script src="interaccio.js"></script>
+</head>
+<body>
+<a-scene vr-mode-ui="enabled: true" renderer="antialias: true; colorManagement: true">
+  <a-assets>
+    <!-- Inicializem el fons i la imatge dle link -->
+    <img id="sants360" src="sants_360.jpg" alt="Panoramica 360 graus del vestibul de Barcelona-Sants">
+    <img id="thumbRecepcio" src="sants_recepcio_360.jpg" alt="Previsualitzacio 360 de la sala de recepcio de Sants">
+  </a-assets>
+
+  <!-- Orientacio inicial calibrada -->
+  <a-sky src="#sants360" rotation="0 162.0 0"></a-sky>
+
+  <a-light type="ambient" color="#ffffff" intensity="0.9"></a-light>
+
+  <!-- Camera amb rotacio 360 i moviment WASD  -->
+  <a-entity id="rig" position="0 0 0">
+    <a-camera
+            position="0 1.6 0"
+            look-controls="enabled: true"
+            wasd-controls="enabled: true; acceleration: 20"
+            limit-moviment="radi: 2.2">
+      <a-cursor
+              fuse="true"
+              fuse-timeout="1400"
+              raycaster="objects: .clickable"
+              geometry="primitive: ring; radiusInner: 0.015; radiusOuter: 0.025"
+              material="color: #e9b3dc; shader: flat; opacity: 0.92"
+              animation__fusing="property: scale; startEvents: fusing; easing: easeInCubic; dur: 1400; from: 1 1 1; to: 0.35 0.35 0.35"
+              animation__mouseleave="property: scale; startEvents: mouseleave; easing: easeInCubic; dur: 200; to: 1 1 1"
+              animation__click="property: scale; startEvents: click; easing: easeInCubic; dur: 150; from: 0.35 0.35 0.35; to: 1 1 1">
+      </a-cursor>
+    </a-camera>
+  </a-entity>
+
+  <!-- Retol principal de l'escena -->
+  <a-entity position="0 3.65 -4.2" rotation="0 0 0">
+    <a-plane width="4.7" height="0.82" color="#830065" opacity="0.92" material="shader: flat; side: double"></a-plane>
+    <a-text
+            value="ESCENA 1: VESTIBUL BARCELONA-SANTS
+Fes clic a les icones (i), mou-te amb WASD o entra pel Control A/B"
+            font="dejavu"
+            align="center"
+            color="#ffffff"
+            width="4.4"
+            position="0 0 0.04">
+    </a-text>
+  </a-entity>
+
+
+  <!-- PORTAL A CONTROL D'ACCES  -->
+  <a-link
+          class="clickable"
+          navega="url: escena2_sants_recepcio.html"
+          href="escena2_sants_recepcio.html"
+          title=" "
+          image="#thumbRecepcio"
+          position="-1.36 1.39 -4.18"
+          rotation="0 18.0 0"
+          scale="0.52 0.52 0.52"
+          border-color="#830065"
+          background-color="#2b2d30">
+  </a-link>
+  <a-entity position="-1.36 2.29 -4.18" rotation="0 18.0 0">
+    <a-plane class="clickable" navega="url: escena2_sants_recepcio.html" width="2.55" height="0.54" color="#830065" opacity="0.93" material="shader: flat; side: double"></a-plane>
+    <a-text value="CONTROL D'ACCES A/B
+Passar a sala d'embarcament" font="dejavu" align="center" color="#ffffff" width="2.4" position="0 0 0.04"></a-text>
+  </a-entity>
+  <a-entity position="-1.36 0.65 -4.18" rotation="0 18.0 0">
+    <a-plane width="2.35" height="0.28" color="#2b2d30" opacity="0.88" material="shader: flat; side: double"></a-plane>
+    <a-text value="Clic o mira el portal per entrar" font="dejavu" align="center" color="#f3d1ec" width="2.25" position="0 0 0.04"></a-text>
+  </a-entity>
+
+  <!-- METRO  -->
+  <a-entity position="1.31 1.39 -4.20" rotation="0 -17.3 0">
+    <a-circle
+            class="clickable"
+            hotspot-info="target: #info-metro"
+            radius="0.22"
+            color="#53565a"
+            material="shader: flat; side: double">
+      <a-ring radius-inner="0.22" radius-outer="0.255" color="#ffffff" material="shader: flat; side: double" position="0 0 0.01"></a-ring>
+      <a-text value="i" font="dejavu" align="center" color="#ffffff" width="3.4" position="0 0.01 0.03"></a-text>
+    </a-circle>
+
+    <a-plane
+            class="clickable"
+            hotspot-info="target: #info-metro"
+            width="1.95"
+            height="0.36"
+            color="#2b2d30"
+            opacity="0.92"
+            material="shader: flat; side: double"
+            position="0 -0.44 0">
+      <a-text value="Metro (L3 / L5)" font="dejavu" align="center" color="#ffffff" width="2.3" position="0 0 0.04"></a-text>
+    </a-plane>
+
+    <a-entity id="info-metro" position="0 1.08 0" visible="false">
+      <a-plane width="2.85" height="1.05" color="#2b2d30" opacity="0.94" material="shader: flat; side: double"></a-plane>
+      <a-text
+              value="ACCES AL METRO (SANTS ESTACIO)
+Connexio directa sense sortir al carrer
+amb les linies L3 (Verda) i L5 (Blava)
+del Metro de Barcelona."
+              font="dejavu"
+              align="center"
+              color="#ffffff"
+              width="2.6"
+              position="0 0 0.04">
+      </a-text>
+    </a-entity>
+  </a-entity>
+
+  <!--  SORTIDA AL CARRER -->
+  <a-entity position="3.98 1.46 -1.87" rotation="0 -64.8 0">
+    <a-circle
+            class="clickable"
+            hotspot-info="target: #info-carrer"
+            radius="0.22"
+            color="#53565a"
+            material="shader: flat; side: double">
+      <a-ring radius-inner="0.22" radius-outer="0.255" color="#ffffff" material="shader: flat; side: double" position="0 0 0.01"></a-ring>
+      <a-text value="i" font="dejavu" align="center" color="#ffffff" width="3.4" position="0 0.01 0.03"></a-text>
+    </a-circle>
+
+    <a-plane
+            class="clickable"
+            hotspot-info="target: #info-carrer"
+            width="2.05"
+            height="0.36"
+            color="#2b2d30"
+            opacity="0.92"
+            material="shader: flat; side: double"
+            position="0 -0.44 0">
+      <a-text value="Sortida al carrer" font="dejavu" align="center" color="#ffffff" width="2.3" position="0 0 0.04"></a-text>
+    </a-plane>
+
+    <a-entity id="info-carrer" position="0 1.08 0" visible="false">
+      <a-plane width="2.95" height="1.05" color="#2b2d30" opacity="0.94" material="shader: flat; side: double"></a-plane>
+      <a-text
+              value="SORTIDA AL CARRER
+Acces directe a l'exterior de l'estacio,
+parades de taxi, autobusos urbans
+i places dels Paisos Catalans / Joan Peiro."
+              font="dejavu"
+              align="center"
+              color="#ffffff"
+              width="2.7"
+              position="0 0 0.04">
+      </a-text>
+    </a-entity>
+  </a-entity>
+
+  <!--  RODALIES  -->
+  <a-entity position="3.30 1.46 2.91" rotation="0 -131.4 0">
+    <a-circle
+            class="clickable"
+            hotspot-info="target: #info-rodalies"
+            radius="0.22"
+            color="#830065"
+            material="shader: flat; side: double">
+      <a-ring radius-inner="0.22" radius-outer="0.255" color="#ffffff" material="shader: flat; side: double" position="0 0 0.01"></a-ring>
+      <a-text value="i" font="dejavu" align="center" color="#ffffff" width="3.4" position="0 0.01 0.03"></a-text>
+    </a-circle>
+
+    <a-plane
+            class="clickable"
+            hotspot-info="target: #info-rodalies"
+            width="2.2"
+            height="0.36"
+            color="#2b2d30"
+            opacity="0.92"
+            material="shader: flat; side: double"
+            position="0 -0.44 0">
+      <a-text value="Rodalies (Vies 7-14)" font="dejavu" align="center" color="#ffffff" width="2.3" position="0 0 0.04"></a-text>
+    </a-plane>
+
+    <a-entity id="info-rodalies" position="0 1.08 0" visible="false">
+      <a-plane width="2.95" height="1.05" color="#5a0046" opacity="0.94" material="shader: flat; side: double"></a-plane>
+      <a-text
+              value="RODALIES DE CATALUNYA (VIES 7-14)
+Acces als torns i maquines de venda
+per a trens de Rodalies (R1, R2, R3, R4)
+i serveis Regionals."
+              font="dejavu"
+              align="center"
+              color="#ffffff"
+              width="2.7"
+              position="0 0 0.04">
+      </a-text>
+    </a-entity>
+  </a-entity>
+
+  <!--  SORTIDA DE LA GENT QUE SURT DE L'AVE  -->
+  <a-entity position="-4.34 1.32 0.69" rotation="0 99.0 0">
+    <a-circle
+            class="clickable"
+            hotspot-info="target: #info-llegades-ave"
+            radius="0.22"
+            color="#830065"
+            material="shader: flat; side: double">
+      <a-ring radius-inner="0.22" radius-outer="0.255" color="#ffffff" material="shader: flat; side: double" position="0 0 0.01"></a-ring>
+      <a-text value="i" font="dejavu" align="center" color="#ffffff" width="3.4" position="0 0.01 0.03"></a-text>
+    </a-circle>
+
+    <a-plane
+            class="clickable"
+            hotspot-info="target: #info-llegades-ave"
+            width="2.45"
+            height="0.36"
+            color="#2b2d30"
+            opacity="0.92"
+            material="shader: flat; side: double"
+            position="0 -0.44 0">
+      <a-text value="Llegades / Sortida AVE" font="dejavu" align="center" color="#ffffff" width="2.4" position="0 0 0.04"></a-text>
+    </a-plane>
+
+    <a-entity id="info-llegades-ave" position="0 1.08 0" visible="false">
+      <a-plane width="3.1" height="1.08" color="#5a0046" opacity="0.94" material="shader: flat; side: double"></a-plane>
+      <a-text
+              value="SORTIDA DE PASSATGERS DE L'AVE
+Aquesta es la zona de sortida de la gent
+que arriba en trens d'Alta Velocitat (AVE/Avant).
+A sobre hi tens el panell de llegades."
+              font="dejavu"
+              align="center"
+              color="#ffffff"
+              width="2.85"
+              position="0 0 0.04">
+      </a-text>
+    </a-entity>
+  </a-entity>
+</a-scene>
+</body>
+</html>
